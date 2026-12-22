@@ -1,0 +1,43 @@
+/* Общая шапка (kh-) и страницы-заглушки (st-). Цвета и размеры взяты с главной. */
+:root{--k-dark:#111715;--k-panel:#2d2920;--k-light:#efefef;--k-sand:#d9cfb4;--k-line:rgba(239,239,239,.25);--k-side:calc(max(0px,(100% - 1600px)/2) + 7%);--k-head:100px;--k-font:Manrope,Arial,sans-serif}
+.kh,.kh *{box-sizing:border-box}
+.kh{position:absolute;top:0;left:0;right:0;z-index:900;height:var(--k-head);padding:0 var(--k-side);display:flex;align-items:center;justify-content:space-between;gap:28px;border-bottom:1px solid var(--k-line);color:var(--k-light);font:400 12px/1.7 var(--k-font);letter-spacing:normal;text-align:left}
+.kh--shade{background:linear-gradient(rgba(17,23,21,.62),rgba(17,23,21,.28))}
+.kh a,.kh button{color:inherit;font:inherit;letter-spacing:inherit;text-decoration:none;background:none;border:0;padding:0;margin:0;cursor:pointer;white-space:nowrap}
+.kh a:hover,.kh button:hover,.kh [aria-current]{color:var(--k-sand)}
+.kh a:focus-visible,.kh button:focus-visible,.st a:focus-visible{outline:2px solid var(--k-sand);outline-offset:4px}
+.kh .kh-logo{flex:none}
+.kh-logo img{display:block;width:145px;height:65px;object-fit:contain}
+.kh-nav{display:flex;align-items:center;gap:clamp(14px,2vw,30px)}
+.kh button.kh-drop::after{content:"";display:inline-block;width:5px;height:5px;margin-left:7px;border:solid;border-width:0 1px 1px 0;transform:translateY(-3px) rotate(45deg)}
+.kh button.kh-drop[aria-expanded=true]::after{transform:translateY(0) rotate(225deg)}
+.kh-panel{display:none}
+.kh-drop[aria-expanded=true]+.kh-panel{display:flex}
+.kh-panel{position:absolute;top:100%;left:var(--k-side);right:var(--k-side);gap:32px 56px;padding:32px;background:var(--k-panel);border-radius:0 0 8px 8px}
+.kh-col{display:flex;flex-direction:column;align-items:flex-start;gap:10px}
+.kh .kh-col>a:first-child{font-size:16px;font-weight:600}
+.kh .kh-phone{font-size:13px;font-weight:600}
+.kh .kh-burger{display:none;font-size:13px}
+@media(max-width:960px){
+.kh .kh-phone{display:none}.kh .kh-burger{display:block;min-height:44px}
+.kh-nav{display:none;position:absolute;top:100%;left:0;right:0;max-height:calc(100vh - var(--k-head));max-height:calc(100dvh - var(--k-head));overflow:auto;flex-direction:column;align-items:stretch;gap:0;padding:8px var(--k-side) 28px;background:var(--k-panel);font-size:16px}
+.kh.is-open .kh-nav{display:flex}
+.kh-nav>a,.kh-nav>.kh-item>button{display:block;width:100%;padding:12px 0!important;text-align:left}
+.kh-panel{position:static;flex-direction:column;gap:20px;padding:8px 0 16px 16px;border-radius:0}
+.kh-col{gap:0}.kh-col>a{padding:8px 0!important}
+}
+@media(max-width:600px){:root{--k-side:24px;--k-head:82px}.kh-logo img{width:128px;height:57px}}
+
+/* Заглушка */
+.st,.st *{box-sizing:border-box}
+.st{margin:0;min-height:100vh;min-height:100dvh;display:flex;flex-direction:column;justify-content:flex-end;padding:calc(var(--k-head) + 40px) var(--k-side) 64px;color:var(--k-light);font:400 17px/1.6 var(--k-font);background:linear-gradient(rgba(17,23,21,.55),rgba(17,23,21,.82)),var(--k-dark) url(/nedvizhimost-klyuch/img/54977915.jpg) center/cover}
+.st a{color:inherit}
+.st-path{margin:0 0 20px;font-size:14px}
+.st h1{margin:0;max-width:16ch;font-size:clamp(32px,6vw,84px);font-weight:500;line-height:1.05;letter-spacing:-.045em;text-wrap:balance}
+.st-state{margin:28px 0 0;color:var(--k-sand);font-size:20px}
+.st-text{margin:8px 0 0;max-width:56ch}
+.st-go{display:flex;flex-wrap:wrap;align-items:center;gap:16px 28px;margin:36px 0 0}
+.st .st-btn{padding:16px 28px;background:var(--k-sand);color:var(--k-panel);font-size:16px;font-weight:700;text-decoration:none}
+.st .st-btn:hover{background:#e7dfca}
+.st-more{display:flex;flex-wrap:wrap;gap:10px 28px;margin:48px 0 0;padding:20px 0 0;border-top:1px solid var(--k-line);font-size:15px}
+.st-more a{text-underline-offset:5px}

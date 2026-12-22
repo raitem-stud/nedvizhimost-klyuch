@@ -1,0 +1,126 @@
+/* UI-кит «КЛЮЧ». Основа: только главная страница «Ключа». Цвета, шрифты и приёмы застройщиков сюда не берём.
+   Витрина: /ui-kit/. Подключить: <link rel="stylesheet" href="/nedvizhimost-klyuch/shared/ui.css"> и класс u на body или на блок.
+   На тёмном фоне блоку добавить класс u-dark: кнопки, поля и линии перекрасятся сами. */
+:root{
+/* тёмные */
+--u-forest:#111715;--u-moss:#202521;--u-earth:#2d2920;--u-earth-hi:#443e31;--u-smoke:#efefef;--u-ash:#b5ae9c;
+/* песочные */
+--u-sand:#d9cfb4;--u-sand-hi:#e7dfca;--u-sand-lo:#c9bd9c;--u-bronze:#75602f;
+/* светлые */
+--u-cream:#f4f1e9;--u-white:#fff;--u-line:#dcd5c3;--u-ink:#242323;--u-stone:#676052;
+/* служебные */
+--u-ok:#275340;--u-ok-bg:#e3ede7;--u-err:#a8261c;--u-err-bg:#f9e7e4;--u-warn-bg:#efe4c4;--u-photo:#dad5c9;--u-photo-ink:#8f897b;
+/* шрифт один */
+--u-text:Manrope,Arial,sans-serif;
+--u-h1:clamp(36px,5.6vw,84px);--u-h2:clamp(30px,3.8vw,56px);--u-h3:clamp(23px,2.2vw,32px);
+/* отступы */
+--u-1:8px;--u-2:16px;--u-3:24px;--u-4:36px;--u-5:56px;--u-gap:clamp(80px,10vw,152px);--u-side:calc(max(0px,(100vw - 1600px)/2) + 7vw);
+/* движение */
+--u-ease:cubic-bezier(.2,.8,.2,1);--u-slide:cubic-bezier(.22,1,.36,1);
+}
+@media(max-width:640px){:root{--u-side:24px}}
+.u{--fg:var(--u-ink);--mut:var(--u-stone);--ln:var(--u-line);--bg:var(--u-cream);--acc:var(--u-bronze);--errc:var(--u-err);--btn:var(--u-earth);--btn-ink:var(--u-smoke);--btn-hi:var(--u-earth-hi);--btn-lo:#1b1812;color:var(--fg);font:400 17px/1.55 var(--u-text)}
+.u-dark{--fg:var(--u-smoke);--mut:var(--u-ash);--ln:rgba(239,239,239,.25);--bg:var(--u-forest);--acc:var(--u-sand);--errc:#f3aa9a;--btn:var(--u-sand);--btn-ink:var(--u-earth);--btn-hi:var(--u-sand-hi);--btn-lo:var(--u-sand-lo);background:var(--bg);color:var(--fg)}
+.u-dark--moss{--bg:var(--u-moss)}.u-dark--earth{--bg:var(--u-earth)}
+.u :focus-visible,.u .is-focus{outline:2px solid var(--acc);outline-offset:3px}
+
+/* заголовки */
+.u-h1,.u-h2,.u-h3{margin:0;font-family:var(--u-text);font-weight:500;letter-spacing:-.045em;text-wrap:balance}
+.u-h1{font-size:var(--u-h1);line-height:1.06}.u-h2{font-size:var(--u-h2);line-height:1.12}.u-h3{font-size:var(--u-h3);line-height:1.2;letter-spacing:-.035em}
+.u-h4{margin:0;font:600 20px/1.3 var(--u-text)}
+.u-display{margin:0;font:500 clamp(38px,6.8vw,98px)/1.05 var(--u-text);letter-spacing:-.055em;text-wrap:balance}
+.u-lead{margin:0;font-size:19px;line-height:1.55}.u-mut{color:var(--mut)}.u-small{font-size:14px;line-height:1.5}
+
+/* кнопки */
+.u-sand{color:var(--u-sand)}
+.u-btn{position:relative;box-sizing:border-box;display:inline-flex;align-items:center;justify-content:center;gap:14px;min-height:54px;padding:0 28px;border:1px solid transparent;border-radius:0;font:600 16px/1 var(--u-text);white-space:nowrap;text-decoration:none;cursor:pointer;touch-action:manipulation;transition:background-color .25s,border-color .25s,color .25s,transform .25s var(--u-ease)}
+.u-btn--main{background:var(--btn);color:var(--btn-ink);font-weight:700}
+.u-btn--line{background:none;border-color:currentColor;color:inherit}
+.u-btn--film{background:var(--u-earth);border-color:var(--u-sand);color:var(--u-smoke)}
+.u-btn--l{min-height:76px;padding:0 26px;gap:38px}.u-btn--s{min-height:44px;padding:0 20px;font-size:14px}.u-btn--wide{width:100%}
+.u-btn svg,.u-link svg{flex:none}
+.u-btn--main.is-hover{background:var(--btn-hi);transform:translateY(-3px)}
+.u-btn--line.is-hover{background:var(--fg);border-color:var(--fg);color:var(--bg)}
+.u-btn--film.is-hover{background:#443e31}
+@media(hover:hover){.u-btn--main:hover{background:var(--btn-hi);transform:translateY(-3px)}.u-btn--line:hover{background:var(--fg);border-color:var(--fg);color:var(--bg)}.u-btn--film:hover{background:#443e31}}
+.u-btn:active,.u-btn.is-active{transform:scale(.98)}
+.u-btn--main:active,.u-btn--main.is-active{background:var(--btn-lo)}
+.u-btn--line:active,.u-btn--line.is-active{background:color-mix(in srgb,currentColor 14%,transparent)}
+.u-btn--film:active,.u-btn--film.is-active{background:#1f1c15}
+.u-btn:disabled{background:color-mix(in srgb,var(--fg) 14%,var(--bg));border-color:transparent;color:color-mix(in srgb,var(--fg) 58%,var(--bg));transform:none;cursor:not-allowed}
+.u-btn.is-load{pointer-events:none}
+.u-btn.is-load::before{content:"";width:16px;height:16px;border:2px solid currentColor;border-right-color:transparent;border-radius:50%;animation:u-spin .7s linear infinite}
+@keyframes u-spin{to{transform:rotate(1turn)}}
+.u-btn__tag{position:absolute;right:14px;top:-13px;padding:6px 11px;border-radius:99px;background:var(--u-sand);color:var(--u-earth);font-size:12px;font-weight:700}
+.u-dark .u-btn__tag{background:var(--u-white)}
+.u-link{display:inline-flex;align-items:center;gap:10px;min-height:44px;padding:0;border:0;border-bottom:1px solid var(--acc);background:none;color:var(--acc);font:600 16px/1.2 var(--u-text);text-decoration:none;cursor:pointer;transition:color .2s,border-color .2s}
+.u-link:active,.u-link.is-active{opacity:.7}.u-link:disabled{color:var(--mut);border-color:var(--ln);cursor:not-allowed}
+.u-link.is-hover{color:var(--fg);border-color:var(--fg)}
+.u-round{display:inline-grid;place-items:center;width:50px;height:50px;padding:0;border:1px solid var(--ln);border-radius:50%;background:none;color:inherit;cursor:pointer;transition:background .2s,color .2s,transform .15s}
+.u-round.is-hover{background:var(--fg);color:var(--bg)}
+.u-round--fab{width:56px;height:56px;border:0;background:var(--u-earth);color:var(--u-sand);box-shadow:0 8px 28px rgba(0,0,0,.22)}
+.u-round--fab.is-hover{background:var(--u-earth-hi);color:var(--u-sand)}
+.u-round:active,.u-round.is-active{transform:scale(.95)}.u-round:disabled{opacity:.4;cursor:not-allowed}
+@media(hover:hover){.u-link:not(:disabled):hover{color:var(--fg);border-color:var(--fg)}.u-round:not(:disabled):hover{background:var(--fg);color:var(--bg)}.u-round--fab:not(:disabled):hover{background:var(--u-earth-hi);color:var(--u-sand)}}
+
+/* плашки */
+.u-tag{display:inline-flex;align-items:center;min-height:30px;padding:0 12px;background:var(--u-white);color:var(--u-ink);font:600 13px/1 var(--u-text);white-space:nowrap}
+.u-tag--sand{background:var(--u-sand);color:var(--u-earth)}.u-tag--dark{background:var(--u-earth);color:var(--u-smoke)}.u-tag--ok{background:var(--u-ok-bg);color:var(--u-ok)}.u-tag--line{background:none;border:1px solid var(--ln);color:var(--mut)}
+.u-note{display:grid;gap:4px;padding:18px 22px;background:var(--u-white);color:var(--u-ink);font-size:16px}
+.u-note b{font-weight:600}.u-note--ok{background:var(--u-ok-bg);color:var(--u-ok)}.u-note--err{background:var(--u-err-bg);color:var(--u-err)}.u-note--warn{background:var(--u-warn-bg);color:var(--u-earth)}
+.u-chips{display:flex;flex-wrap:wrap;gap:8px}
+.u-chip{min-height:44px;padding:0 18px;border:1px solid var(--ln);border-radius:0;background:none;color:inherit;font:500 15px/1 var(--u-text);cursor:pointer;transition:background .2s,border-color .2s,color .2s}
+.u-chip.is-hover{border-color:var(--acc)}@media(hover:hover){.u-chip:not(:disabled):hover{border-color:var(--acc)}}
+.u-chip[aria-pressed=true],.u-chip[aria-selected=true]{background:var(--fg);border-color:var(--fg);color:var(--bg)}
+.u-chip:disabled{opacity:.45;cursor:not-allowed}
+.u-facts{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));margin:0;padding:0;list-style:none;border-top:1px solid var(--ln)}
+.u-facts li{padding:20px 20px 20px 0}
+
+/* формы */
+.u-field{display:block}.u-field>span{display:block;margin-bottom:7px;font-size:14px}
+.u-field input,.u-field select,.u-field textarea{box-sizing:border-box;width:100%;height:56px;padding:0 18px;border:1px solid color-mix(in srgb,var(--fg) 48%,var(--bg));border-radius:0;background:transparent;color:inherit;font:400 17px/1.4 var(--u-text);transition:border-color .2s}
+.u-field textarea{height:112px;padding:15px 18px;resize:vertical}.u-field option{color:#242323}
+.u-field select{appearance:none;padding-right:44px;background:linear-gradient(45deg,transparent 50%,currentColor 50%) calc(100% - 23px) 25px/6px 6px no-repeat,linear-gradient(-45deg,transparent 50%,currentColor 50%) calc(100% - 17px) 25px/6px 6px no-repeat}
+.u-field ::placeholder{color:var(--mut);opacity:1}
+.u-field input.is-hover{border-color:var(--fg)}
+.u-field [aria-invalid=true]{border-color:var(--errc)}.u-field em{display:block;margin-top:7px;color:var(--errc);font-size:14px;font-style:normal}
+.u-field :disabled{border-color:var(--ln);color:var(--mut);cursor:not-allowed}
+.u-check{display:flex;align-items:center;gap:12px;min-height:44px;font-size:14px;line-height:1.35;cursor:pointer}
+.u-check input{flex:none;width:20px;height:20px;margin:0;accent-color:var(--acc)}
+.u-opts{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.u-opt{min-height:60px;padding:10px 20px;border:1px solid color-mix(in srgb,var(--fg) 40%,var(--bg));border-radius:0;background:none;color:inherit;font:500 16px/1.3 var(--u-text);text-align:left;cursor:pointer;transition:background .2s,border-color .2s}
+.u-opt.is-hover,.u-opt[aria-pressed=true]{border-color:var(--acc)}.u-opt[aria-pressed=true]{background:color-mix(in srgb,var(--acc) 20%,transparent)}
+@media(hover:hover){.u-opt:hover{border-color:var(--acc)}}
+.u-bar{height:2px;background:var(--ln)}.u-bar b{display:block;height:100%;background:var(--acc);transform:scaleX(var(--v));transform-origin:left;transition:transform .5s var(--u-ease)}
+
+/* блоки */
+.u-photo{position:relative;display:grid;place-items:center;overflow:hidden;background:var(--u-photo);color:var(--u-photo-ink);font-size:12.5px;text-align:center}
+.u-photo img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.u-rows{margin:0;padding:0;list-style:none;border-bottom:1px solid var(--ln)}
+.u-rows li{display:grid;grid-template-columns:1.3fr .7fr 1.2fr 205px;align-items:center;gap:6px 20px;padding:24px 0;border-top:1px solid var(--ln);transition:background .25s}
+.u-rows h3{margin:0;font:500 25px/1.2 var(--u-text);letter-spacing:-.035em}.u-rows strong{font-size:22px;font-weight:500;letter-spacing:-.02em;white-space:nowrap}.u-rows .u-link{justify-self:start}
+@media(hover:hover){.u-rows li:hover{background:var(--u-white)}.u-dark .u-rows li:hover{background:rgba(239,239,239,.06)}}
+.u-steps{display:grid;grid-template-columns:repeat(4,1fr);gap:36px;margin:0;padding:0;list-style:none;counter-reset:n}
+.u-steps li{counter-increment:n}.u-steps li::before{content:counter(n);display:block;margin-bottom:12px;font:500 52px/1 var(--u-text);letter-spacing:-.05em;color:var(--acc)}
+.u-steps p{margin:8px 0 0;color:var(--mut)}
+.u-acc details{border-top:1px solid var(--ln)}.u-acc details:last-child{border-bottom:1px solid var(--ln)}
+.u-acc summary{display:flex;justify-content:space-between;align-items:center;gap:20px;padding:20px 0;font-size:19px;font-weight:500;line-height:1.35;cursor:pointer;list-style:none}
+.u-acc summary::-webkit-details-marker{display:none}
+.u-acc summary::after{content:"";flex:none;width:18px;height:18px;background:linear-gradient(currentColor,currentColor) center/100% 1.5px no-repeat,linear-gradient(currentColor,currentColor) center/1.5px 100% no-repeat;transition:transform .3s}
+.u-acc [open]>summary::after{transform:rotate(45deg)}.u-acc p{max-width:44em;margin:0;padding:0 40px 24px 0;color:var(--mut)}
+
+/* видео-карточка с главной */
+.u-film{position:relative;display:grid;align-content:end;gap:4px;min-height:210px;padding:20px;overflow:hidden;border:0;background:var(--u-earth);color:var(--u-smoke);font:400 15px/1.4 var(--u-text);text-align:left;cursor:pointer}
+.u-film img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;transition:transform .35s var(--u-ease)}
+.u-film::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(17,23,21,.1),rgba(17,23,21,.82))}
+.u-film>*:not(img){position:relative;z-index:1}.u-film small{color:var(--u-sand);font-size:13px}
+.u-film i{position:absolute!important;top:18px;left:20px;display:grid;place-items:center;width:44px;height:44px;border-radius:50%;background:#171c19d9;color:var(--u-smoke)}
+.u-film.is-hover img{transform:scale(1.025)}@media(hover:hover){.u-film:hover img{transform:scale(1.025)}}
+
+/* появление: u-rise поднимается, u-slide въезжает сбоку; запускает класс in */
+.u-anim .u-rise{opacity:0;transform:translateY(26px);transition:opacity .7s,transform .9s var(--u-ease);transition-delay:calc(var(--i,0)*80ms)}
+.u-anim .u-slide{opacity:0;transform:translateX(60px);transition:opacity .5s,transform .7s var(--u-slide)}
+.u-anim .u-rise.in,.u-anim .u-slide.in{opacity:1;transform:none}
+@media(max-width:760px){.u-steps{grid-template-columns:1fr;gap:24px}.u-steps li{display:grid;grid-template-columns:56px 1fr}.u-steps li::before{grid-row:1/3;font-size:50px}
+.u-rows li{grid-template-columns:1fr auto}.u-rows h3{font-size:21px}.u-rows strong{font-size:19px;grid-column:2;grid-row:1}.u-rows .u-link{grid-column:1/-1}}
+@media(prefers-reduced-motion:reduce){.u *,.u *::before,.u *::after{transition:none!important}.u-anim .u-rise,.u-anim .u-slide{opacity:1;transform:none}}
