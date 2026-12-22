@@ -20,6 +20,8 @@ for d, _, files in os.walk(OUT):
             n = n.replace('content="0;url=/', 'content="0;url=%s/' % BASE)
             n = n.replace("<head>", '<head><meta name="robots" content="noindex">', 1)
         elif f == "header.js": n = HOME.sub(lambda m: m[1] + BASE + "/", n)
-        elif f == "klyuch-view-v1.js": n = re.sub(r'(href:")/(?=["#?])', r"\1%s/" % BASE, n)
+        elif f == "klyuch-view-v1.js":
+            n = n.replace('"%s/srochny-vykup":' % BASE, '"/srochny-vykup":')  # имя раздела, не адрес
+            n = re.sub(r'(href:")/(?=["#?])', r"\1%s/" % BASE, n)
         if n != s: open(p, "w", encoding="utf-8", errors="surrogateescape", newline="").write(n)
 open(os.path.join(OUT, ".nojekyll"), "w").close()
