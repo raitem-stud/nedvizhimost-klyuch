@@ -17,6 +17,7 @@ for d, _, files in os.walk(OUT):
         n = LINK.sub(lambda m: m[1] + BASE + "/", s)
         if f.endswith(".html"):
             n = re.sub(r'href="/(?=["#?])', 'href="%s/' % BASE, n)
+            n = n.replace('content="0;url=/', 'content="0;url=%s/' % BASE)
             n = n.replace("<head>", '<head><meta name="robots" content="noindex">', 1)
         elif f == "header.js": n = HOME.sub(lambda m: m[1] + BASE + "/", n)
         elif f == "klyuch-view-v1.js": n = re.sub(r'(href:")/(?=["#?])', r"\1%s/" % BASE, n)
