@@ -165,6 +165,15 @@ html{scroll-behavior:smooth}
 .mh__row p{max-width:27em;font-size:19px}
 .mh__facts{display:grid;grid-template-columns:repeat(4,1fr);border-top:1px solid rgba(255,255,255,.35)}
 .mh__facts li{padding:20px 20px 28px 0;line-height:1.4}
+/* «Медь»: дневной кадр, затемнение снизу под текст, факты приподняты и разделены линиями */
+.t-med .mh{padding-bottom:28px}
+.t-med .mh>.zf::after{background:linear-gradient(180deg,rgba(17,23,21,.6),rgba(17,23,21,0) 26%,rgba(17,23,21,0) 38%,rgba(17,23,21,.62) 68%,rgba(17,23,21,.88))}
+.t-med .mh__row{margin-bottom:84px}
+.t-med .mh>.zf img{object-position:12% 50%}
+.t-med .mh .mh__facts{border-top:1px solid rgba(255,255,255,.35)}
+.t-med .mh__facts li{padding:22px 24px}
+.t-med .mh__facts li+li{border-left:1px solid rgba(255,255,255,.35)}
+.t-med .mh__facts li:first-child{padding-left:0}
 .mg{display:grid;grid-template-columns:1.9fr 1fr;gap:clamp(28px,5vw,84px);align-items:stretch}
 .mg__view{position:relative;overflow:hidden;background:var(--ph);min-height:clamp(320px,44vw,640px)}
 .mg__view .zf{position:absolute;inset:0;opacity:0;transform:translateX(48px);transition:opacity .25s,transform 0s .25s}
@@ -358,3 +367,5 @@ html{scroll-behavior:smooth}
 .quiz fieldset{min-height:200px}
 .foot{grid-template-columns:1fr;gap:24px}.faq summary{font-size:17px}.buy summary{font-size:21px!important}
 }
+@media(max-width:1100px){.t-med .mh>.zf img{object-position:46% 50%}.t-med .mh__facts li:nth-child(odd){border-left:0;padding-left:0}.t-med .mh__facts li:nth-child(n+3){border-top:1px solid rgba(255,255,255,.35)}}
+@media(max-width:760px){.t-med .mh{padding-bottom:20px}.t-med .mh__row{margin-bottom:60px}.t-med .mh>.zf img{object-position:50% 50%}.t-med .mh__facts li{padding:14px 12px 14px 16px}.t-med .mh__facts li:nth-child(odd){padding-left:0}}
