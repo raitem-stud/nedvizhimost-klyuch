@@ -200,6 +200,87 @@
     });
   });
 
+  /* ---- карта с выбором мест ---- */
+  all(".imap").forEach(function (map) {
+    var W = 1919, H = 1079, view = one(".imap__view", map), img = one(".imap__img", map), card = one(".imap__card", map);
+    var cats = all(".imap__cats button", map), title = one("h3", card), home = { x: +map.dataset.x, y: +map.dataset.y };
+    var k = 1, x = 0, y = 0, pins = [], chosen = null;
+    function free() {                       /* часть карты, не закрытая списком */
+      var over = getComputedStyle(card).position === "absolute" ? card.offsetLeft + card.offsetWidth : 0;
+      return { l: over, w: view.clientWidth - over, h: view.clientHeight };
+    }
+    function draw() {
+      var vw = view.clientWidth, vh = view.clientHeight;
+      k = Math.min(2, Math.max(vw / W, vh / H, k));
+      x = Math.min(0, Math.max(vw - W * k, x)); y = Math.min(0, Math.max(vh - H * k, y));
+      img.style.transform = "translate(" + x + "px," + y + "px) scale(" + k + ")";
+      all("[data-x]", view).forEach(function (p) {
+        p.style.transform = "translate(" + (p.dataset.x * k + x) + "px," + (p.dataset.y * k + y) + "px)";
+      });
+    }
+    function center(px, py) { var f = free(); x = f.l + f.w / 2 - px * k; y = f.h / 2 - py * k; draw(); }
+    function fit() {
+      var f = free(), xs = [home.x], ys = [home.y];
+      pins.forEach(function (p) { xs.push(+p.dataset.x); ys.push(+p.dataset.y); });
+      var x0 = Math.min.apply(0, xs), x1 = Math.max.apply(0, xs), y0 = Math.min.apply(0, ys), y1 = Math.max.apply(0, ys);
+      k = Math.min(1.35, (f.w - 110) / (x1 - x0 + 1), (f.h - 130) / (y1 - y0 + 1));
+      k = Math.max(k, view.clientWidth / W, view.clientHeight / H);
+      center((x0 + x1) / 2, (y0 + y1) / 2);
+    }
+    function choose(row, move) {
+      chosen = chosen === row ? null : row;
+      pins.forEach(function (p) { p.classList.toggle("is-on", p.row === chosen); });
+      all("li button", card).forEach(function (b) { b.setAttribute("aria-pressed", String(b === chosen)); });
+      if (!move) return;
+      if (chosen) { k = Math.max(k, 1); center(+row.dataset.x, +row.dataset.y); } else fit();
+    }
+    function show(cat) {
+      cats.forEach(function (c) {
+        c.setAttribute("aria-pressed", String(c === cat));
+        document.getElementById(c.getAttribute("aria-controls")).hidden = c !== cat;
+      });
+      title.textContent = cat.textContent; card.scrollTop = 0;
+      pins.forEach(function (p) { p.remove(); });
+      pins = all("li button", document.getElementById(cat.getAttribute("aria-controls"))).map(function (row) {
+        var p = document.createElement("button"), i = document.createElement("i"), s = document.createElement("span");
+        p.type = "button"; p.className = "imap__pin"; p.tabIndex = -1; p.setAttribute("aria-hidden", "true");
+        p.dataset.x = row.dataset.x; p.dataset.y = row.dataset.y; p.row = row;
+        i.appendChild(one("svg", cat).cloneNode(true)); s.textContent = one("span", row).textContent;
+        p.appendChild(i); p.appendChild(s); view.appendChild(p);
+        p.addEventListener("click", function () { choose(row, false); });
+        return p;
+      });
+      chosen = null; choose(null, false); fit();
+    }
+    cats.forEach(function (c) { c.addEventListener("click", function () { show(c); }); });
+    all("li button", card).forEach(function (row) { row.addEventListener("click", function () {
+      choose(row, true);
+      if (chosen && 0 > view.getBoundingClientRect().top) view.scrollIntoView({ block: "start" });   /* на телефоне список ниже карты */
+    }); });
+    all(".imap__zoom button", map).forEach(function (b, i) {
+      b.addEventListener("click", function () {
+        var f = free(), px = (f.l + f.w / 2 - x) / k, py = (f.h / 2 - y) / k;
+        k = Math.min(2, k * (i ? 1 / 1.35 : 1.35), 2); center(px, py);
+      });
+    });
+    var from = null, moved = false;
+    view.addEventListener("pointerdown", function (e) { from = { px: e.clientX, py: e.clientY, x: x, y: y }; moved = false; });
+    view.addEventListener("pointermove", function (e) {
+      if (!from) return;
+      var dx = e.clientX - from.px, dy = e.clientY - from.py;
+      if (!moved && 5 > Math.abs(dx) + Math.abs(dy)) return;
+      if (!moved) { moved = true; view.classList.add("is-drag"); view.setPointerCapture(e.pointerId); }
+      x = from.x + dx; y = from.y + dy; draw();
+    });
+    ["pointerup", "pointercancel"].forEach(function (n) {
+      view.addEventListener(n, function () { from = null; view.classList.remove("is-drag"); });
+    });
+    view.addEventListener("click", function (e) { if (moved) { e.stopPropagation(); moved = false; } }, true);
+    var wide = 0;
+    new ResizeObserver(function () { if (view.clientWidth !== wide) { wide = view.clientWidth; fit(); } }).observe(view);
+    show(cats[0]);
+  });
+
   /* ---- быстрая связь ---- */
   var fab = one(".fab");
   if (fab) {
