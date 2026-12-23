@@ -31,6 +31,7 @@ html{scroll-behavior:smooth}
 .zf{position:relative;overflow:hidden;background:var(--ph);border-radius:0;display:grid;place-items:center}
 .zf>span{padding:14px;font-size:12.5px;line-height:1.4;color:var(--ph-ink);text-align:center}
 .zf img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.zf>small{position:absolute;left:0;bottom:0;padding:6px 12px;background:rgba(17,23,21,.72);color:var(--u-smoke);font-size:12.5px;line-height:1.4}
 .zf--deep{background:var(--ph-deep)}.zf--deep>span{color:var(--ph-deep-ink)}
 
 .btn{position:relative;display:inline-flex;align-items:center;justify-content:center;min-height:54px;padding:0 28px;border:0;background:var(--btn);color:var(--btn-ink)!important;font:700 16px/1 Manrope,Arial,sans-serif;white-space:nowrap;cursor:pointer;transition:background .25s,transform .25s var(--u-ease)}
