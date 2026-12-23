@@ -206,7 +206,7 @@
     var cats = all(".imap__cats button", map), title = one("h3", card), pins = [], chosen = null;
     function draw() {
       var w = view.clientWidth, k = Math.max(w / W, Math.min(w / 1070, .34));   /* на телефоне видна часть карты, где есть точки */
-      var x = Math.min(0, Math.max(w - W * k, w / 2 - 1034 * k));
+      var x = Math.min(0, Math.max(w - W * k, w / 2 - (+map.dataset.cx || 1034) * k));
       view.style.height = H * k + "px"; view.style.aspectRatio = "auto";
       img.style.width = W * k + "px"; img.style.left = x + "px";
       all("[data-x]", view).forEach(function (p) {

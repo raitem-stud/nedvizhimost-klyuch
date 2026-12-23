@@ -298,6 +298,7 @@ html{scroll-behavior:smooth}
 .imap__home{z-index:3;pointer-events:none}
 .imap__home svg{position:absolute;left:-28px;top:-28px;width:56px;height:56px;padding:8px;background:var(--u-forest);color:var(--u-sand);fill:currentColor;stroke:none;box-shadow:0 10px 26px rgba(17,23,21,.3)}
 .imap__home span{position:absolute;left:0;top:28px;transform:translateX(-50%);width:max-content;padding:6px 10px;background:var(--u-forest);color:var(--on-dark);font:600 13px/1.2 Manrope,Arial,sans-serif}
+.imap--up .imap__home span{top:auto!important;bottom:28px}   /* подпись ЖК над знаком, если под ним есть точки */
 .imap__card{position:absolute;z-index:5;left:16px;top:16px;bottom:16px;width:300px;padding:22px 20px 8px;overflow:auto;background:var(--card)}
 .imap__card .mut{margin:4px 0 12px;font-size:14px}
 .imap__card li{border-top:1px solid var(--line)}
@@ -309,7 +310,7 @@ html{scroll-behavior:smooth}
 /* уже 1400px список закрыл бы точки, поэтому он под картой */
 @media(max-width:1399px){.imap__card{position:static;width:auto;padding:22px 24px 10px}.imap__card ul{column-count:2;column-gap:48px}.imap__card li{break-inside:avoid}}
 @media(max-width:1000px){.imap__cats button{flex-direction:column;gap:7px;min-height:80px;padding:0 6px;font-size:14px}}
-@media(max-width:560px){.imap__cats button{flex:1 1 30%}.imap__card{padding:22px 20px 6px}.imap__card ul{column-count:1}.imap__pin>i{left:-12px;top:-12px;width:24px;height:24px}.imap__pin::before{content:"";position:absolute;left:-20px;top:-20px;width:40px;height:40px}.imap__pin svg{width:15px;height:15px}.imap__pin>span{top:20px}.imap__home svg{left:-14px;top:-14px;width:28px;height:28px;padding:4px}.imap__home span{top:14px;padding:3px 6px;font-size:11px}}
+@media(max-width:560px){.imap__cats button{flex:1 1 30%}.imap__card{padding:22px 20px 6px}.imap__card ul{column-count:1}.imap__pin>i{left:-12px;top:-12px;width:24px;height:24px}.imap__pin::before{content:"";position:absolute;left:-20px;top:-20px;width:40px;height:40px}.imap__pin svg{width:15px;height:15px}.imap__pin>span{top:20px}.imap__home svg{left:-14px;top:-14px;width:28px;height:28px;padding:4px}.imap--up .imap__home span{bottom:14px}.imap__home span{top:14px;padding:3px 6px;font-size:11px}}
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}.jk *,.jk *::before,.jk *::after{animation:none!important;transition:none!important}.anim .rv,.anim .ruler li{opacity:1;transform:none}.anim .kf img{clip-path:none}.anim .cur{opacity:1;transform:none}.anim .ruler::before{transform:none}.anim .bar b{transform:scaleX(var(--v))}}
 
 @media(max-width:1000px){
