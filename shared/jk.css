@@ -96,7 +96,7 @@ html{scroll-behavior:smooth}
 /* ===== «Юннатов» ===== */
 .yh{position:relative;min-height:calc(100svh + var(--air));padding:calc(150px + var(--air)) var(--pad) 40px;border-radius:0;overflow:hidden;color:#fff;display:flex;flex-direction:column}
 .yh>.zf{position:absolute;inset:0;border-radius:0}
-.yh>.zf::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(17,23,21,.6),rgba(17,23,21,.08) 46%,rgba(17,23,21,.6))}
+.yh>.zf::after{content:"";position:absolute;inset:0;background:linear-gradient(90deg,rgba(17,23,21,.62),rgba(17,23,21,.4) 40%,rgba(17,23,21,0) 75%),linear-gradient(180deg,rgba(17,23,21,.6),rgba(17,23,21,.08) 46%,rgba(17,23,21,.6))}
 .yh>.zf>span{align-self:center;justify-self:end;margin-right:14%}
 .yh>*:not(.zf){position:relative}
 .yh h1{max-width:14.5em}
