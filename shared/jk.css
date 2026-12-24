@@ -378,3 +378,5 @@ html{scroll-behavior:smooth}
 }
 @media(max-width:1100px){.t-med .mh>.zf img{object-position:46% 50%}.t-med .mh__facts li:nth-child(odd){border-left:0;padding-left:0}.t-med .mh__facts li:nth-child(n+3){border-top:1px solid rgba(255,255,255,.35)}}
 @media(max-width:760px){.t-med .mh{padding-bottom:20px}.t-med .mh__row{margin-bottom:60px}.t-med .mh>.zf img{object-position:50% 50%}.t-med .mh__facts li{padding:14px 12px 14px 16px}.t-med .mh__facts li:nth-child(odd){padding-left:0}}
+
+@media(max-width:640px){.jk h2.lng{font-size:min(27px,7.2vw)}}   /* длинный заголовок: 3 строки на телефоне */
