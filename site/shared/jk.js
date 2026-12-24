@@ -147,7 +147,7 @@
     if (a.hasAttribute("data-topic")) {
       topic = a.getAttribute("data-topic");
       var t = one("#final [data-topic-out]");
-      if (t) { t.hidden = false; t.textContent = "Вопрос: " + topic.toLowerCase(); }
+      if (t) { t.hidden = false; t.textContent = "Вопрос: " + topic; }
     }
   });
 
@@ -168,7 +168,7 @@
     }
     btns[0].addEventListener("click", function () { go(-1); });
     btns[1].addEventListener("click", function () { go(1); });
-    rail.addEventListener("scroll", function () { out.textContent = (now() + 1) + " / " + items.length; }, { passive: true });
+    rail.addEventListener("scroll", function () { var s = (now() + 1) + " / " + items.length; if (out && out.textContent !== s) out.textContent = s; }, { passive: true });
   });
 
   /* ---- галерея «Меди»: подпись переключает кадр ---- */
@@ -269,7 +269,7 @@
   /* ---- появление блоков ---- */
   var wait = all(".rv,.cur,.ruler,.yd");
   function check() {
-    var h = window.innerHeight * .9;
+    var h = window.innerHeight * (window.innerWidth > 1000 ? .9 : 1.15);   /* на телефоне блок готов чуть раньше, чем появится */
     wait = wait.filter(function (el) {
       if (el.getBoundingClientRect().top > h) return true;
       el.classList.add("in"); return false;
@@ -280,35 +280,4 @@
   window.addEventListener("scroll", check, { passive: true });
   window.addEventListener("resize", check);
   setTimeout(check, 60);
-
-  /* ---- объём при прокрутке («Королёв»): слово едет быстрее дома, небо медленнее ---- */
-  var hero = one(".kh1");
-  if (hero && !window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
-    var word = one("h1", hero), sky = one(".kh1__sky", hero), dom = one(".kh1__dom", hero);
-    var pars = all(".par"), heads = all(".head h2,.kf h2,.kb h2"), now = window.scrollY, busy = false, last = 0;
-    var move = function (el, y) { el.style.translate = "0 " + y.toFixed(1) + "px"; };
-    var draw = function (t) {
-      var H = window.innerHeight, goal = window.scrollY, lag;
-      now += (goal - now) * (1 - Math.exp(-Math.min(200, t - last) / 110)); last = t;
-      if (.4 > Math.abs(goal - now)) now = goal;
-      lag = goal - now;
-      if (hero.offsetHeight > now) { move(word, now * -.16); move(dom, now * .1); move(sky, now * .28); }
-      pars.forEach(function (el) {
-        var b = el.parentNode.getBoundingClientRect();
-        if (b.top > H * 1.3 || -H * .3 > b.bottom) return;
-        var p = (b.top + lag + b.height / 2 - H / 2) / (H / 2 + b.height / 2);
-        move(el, Math.max(-1, Math.min(1, p)) * b.height * -.075);
-      });
-      heads.forEach(function (el) {
-        var b = el.parentNode.getBoundingClientRect();
-        if (b.top > H * 1.3 || -H * .3 > b.bottom) return;
-        move(el, window.innerWidth > 1000 ? Math.max(-22, Math.min(22, (b.top + lag - H / 2) * .05)) : 0);
-      });
-      if (now === goal) { busy = false; return; }
-      requestAnimationFrame(draw);
-    };
-    var wake = function () { if (!busy) { busy = true; last = performance.now() - 16; requestAnimationFrame(draw); } };
-    window.addEventListener("scroll", wake, { passive: true });
-    window.addEventListener("resize", wake); wake();
-  }
 })();
