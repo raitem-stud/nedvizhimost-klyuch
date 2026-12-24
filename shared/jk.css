@@ -28,7 +28,7 @@ html{scroll-behavior:smooth}
 .note{margin-top:22px;font-size:14px;color:var(--mut)}
 
 /* место под фото: заменить <span> на <img src="..." alt="..."> */
-.zf{position:relative;overflow:hidden;background:var(--ph);border-radius:0;display:grid;place-items:center}
+.zf{position:relative;overflow:hidden;overflow:clip;background:var(--ph);border-radius:0;display:grid;place-items:center}
 .zf>span{padding:14px;font-size:12.5px;line-height:1.4;color:var(--ph-ink);text-align:center}
 .zf img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
 .zf>small{position:absolute;left:0;bottom:0;padding:6px 12px;background:rgba(17,23,21,.72);color:var(--u-smoke);font-size:12.5px;line-height:1.4}
@@ -47,7 +47,7 @@ html{scroll-behavior:smooth}
 .arrows button{width:50px;height:50px;border:1px solid var(--line);border-radius:50%;background:none;color:inherit;font:400 20px/1 Manrope,Arial,sans-serif;cursor:pointer;transition:background .2s,color .2s}
 @media(hover:hover){.arrows button:hover{background:var(--ink);color:var(--bg)}.dark .arrows button:hover{background:var(--on-dark);color:var(--dark)}}
 .arrows button:active,.opts button:active,.fab>button:active{transform:scale(.97)}
-.rail{display:flex;gap:16px;overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:none;margin:0 calc(var(--pad)*-1);padding:0 var(--pad);scroll-padding:0 var(--pad)}
+.rail{display:flex;gap:16px;overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:none;margin:0 calc(var(--pad)*-1);padding:0 var(--pad);scroll-padding:0 var(--pad);overscroll-behavior-x:contain}
 .rail::-webkit-scrollbar{display:none}
 .rail>*{flex:none;scroll-snap-align:start}
 
@@ -177,8 +177,9 @@ html{scroll-behavior:smooth}
 .t-med .mh__facts li:first-child{padding-left:0}
 .mg{display:grid;grid-template-columns:1.9fr 1fr;gap:clamp(28px,5vw,84px);align-items:stretch}
 .mg__view{position:relative;overflow:hidden;background:var(--ph);min-height:clamp(320px,44vw,640px)}
-.mg__view .zf{position:absolute;inset:0;opacity:0;transform:translateX(48px);transition:opacity .25s,transform 0s .25s}
-.mg__view .zf.is-on{opacity:1;transform:none;z-index:1;transition:opacity .4s,transform .7s cubic-bezier(.22,1,.36,1)}
+/* новый кадр проявляется поверх старого на месте: старый гаснет только после, поэтому фон не мелькает */
+.mg__view .zf{position:absolute;inset:0;opacity:0;transition:opacity 0s .45s}
+.mg__view .zf.is-on{opacity:1;z-index:1;transition:opacity .45s cubic-bezier(.4,0,.2,1)}
 .mg__view .zf:nth-child(even){background:#cdc7b8}.mg__view .zf:nth-child(even)>span{color:#827b6b}
 .mg ul{display:flex;flex-direction:column;justify-content:flex-end}
 .mg li button{width:100%;min-height:64px;padding:12px 0;border:0;border-top:1px solid var(--line);background:none;color:var(--mut);font:500 21px/1.3 var(--hf);letter-spacing:-.03em;text-align:left;cursor:pointer;transition:color .25s,padding .35s cubic-bezier(.2,.8,.2,1)}
@@ -224,7 +225,7 @@ html{scroll-behavior:smooth}
 /* ===== «Королёв» ===== */
 /* слои: небо → слово → дом. Крыша всегда ниже слова: --hh высота экрана, --f кегль, --t верх слова, --ih высота картинки дома */
 .kh1{--hh:clamp(790px,calc(100svh + var(--air)),1250px);--f:min(14.2vw,232px);--t:calc(clamp(112px,15.5vh,170px) + var(--air)*.6);--iw:max(100vw,calc(var(--hh)*1.577));--ih:calc(var(--iw)*.6344);--x:.5;position:relative;display:flex;height:var(--hh);overflow:clip;background:#39332f;color:var(--on-dark)}
-.kh1>img{position:absolute;filter:brightness(.76) saturate(.95);will-change:translate}
+.kh1>img{position:absolute;filter:brightness(.76) saturate(.95)}
 .kh1__sky{inset:0;width:100%;height:100%;object-fit:cover;object-position:50% 0}
 .kh1__dom{left:calc((100% - var(--iw))*var(--x));top:max(calc(100% - var(--ih)),calc(var(--t) + var(--f)*1.17 + 12px - var(--ih)*.378));width:var(--iw);max-width:none;height:var(--ih)}
 .jk .kh1 h1{position:absolute;left:0;right:0;top:var(--t);text-align:center;white-space:nowrap;font-size:var(--f);line-height:1;letter-spacing:-.065em}
@@ -236,7 +237,7 @@ html{scroll-behavior:smooth}
 .kh1__cta{display:flex;align-items:center;gap:18px 30px;flex:none}
 .kh1 .mh__facts{border-color:rgba(239,239,239,.3)}
 .kg{display:grid;grid-template-columns:repeat(4,1fr);grid-auto-rows:clamp(210px,21vw,340px);gap:16px}
-.kg li{position:relative;overflow:hidden;display:flex;flex-direction:column;justify-content:flex-end;padding:20px;color:var(--on-dark)}
+.kg li{position:relative;overflow:hidden;overflow:clip;display:flex;flex-direction:column;justify-content:flex-end;padding:20px;color:var(--on-dark)}
 .kg li:first-child{grid-area:span 2/span 2;padding:28px}
 .kg img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;transition:transform .35s var(--u-ease)}
 .kg li::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(17,23,21,0) 35%,rgba(17,23,21,.86))}
@@ -250,7 +251,7 @@ html{scroll-behavior:smooth}
 .kp p{margin-top:8px}
 @media(hover:hover){.kp li:hover{background:var(--card)}}
 .vh{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
-.kq{position:relative;margin-top:var(--gap);padding:clamp(56px,6vw,96px) var(--pad);background:var(--u-forest);color:var(--on-dark);overflow:hidden}
+.kq{position:relative;margin-top:var(--gap);padding:clamp(56px,6vw,96px) var(--pad);background:var(--u-forest);color:var(--on-dark);overflow:hidden;overflow:clip}
 .kq>img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:50% 70%;filter:brightness(.72)}
 .kq>div{position:relative;width:min(660px,100%);margin-left:auto;padding:clamp(24px,3.6vw,52px);background:var(--u-forest)}
 .kq h2{margin-bottom:26px;font-size:clamp(28px,3vw,44px)}
@@ -274,20 +275,27 @@ html{scroll-behavior:smooth}
 
 /* ===== появление при прокрутке (только если скрипт работает) ===== */
 .anim .rv{opacity:0;transform:translateY(26px);transition:opacity .7s,transform .9s cubic-bezier(.2,.8,.2,1);transition-delay:calc(var(--i,0)*80ms)}
-.anim .cur{opacity:0;transform:translateX(48px);transition:opacity .5s,transform .7s cubic-bezier(.22,1,.36,1)}
-.anim .in.rv{opacity:1;transform:none}.anim .in.cur{opacity:1;transform:none}
+.anim .cur{opacity:0;transition:opacity .6s}
+.anim .in.rv{opacity:1;transform:none}.anim .in.cur{opacity:1}
 .anim .ruler::before{transform:scaleX(0);transition:transform 1.6s cubic-bezier(.5,0,.1,1)}
 .anim .ruler li{opacity:0;transition:opacity .5s;transition-delay:calc(var(--m)*110ms)}
 .anim .ruler.in::before{transform:none}.anim .ruler.in li{opacity:1}
 .anim .bar b{transform:scaleX(0);transition:transform 1.4s .3s cubic-bezier(.2,.8,.2,1)}.anim .in .bar b{transform:scaleX(var(--v))}
-.hero>.zf{animation:zoom 14s cubic-bezier(.2,.5,.3,1) both}
 .hero>*:not(.zf){animation:rise 1s .25s cubic-bezier(.2,.8,.2,1) both}.hero>:nth-child(3){animation-delay:.38s}.hero>:nth-child(n+4){animation-delay:.5s}
-@keyframes zoom{from{transform:scale(1.09)}}
 @keyframes rise{from{opacity:0;transform:translateY(34px)}}
 .jk .kh1>img{animation:none}.jk .kh1 h1{animation:kup 1.5s .35s cubic-bezier(.16,1,.3,1) both;will-change:translate}.kh1__b{animation:rise 1s .5s cubic-bezier(.2,.8,.2,1) both}
 @keyframes kup{from{transform:translateY(125%)}}   /* слово выезжает вверх из-за крыши */
-/* объём при прокрутке: сдвиги ставит jk.js, здесь запас картинки под сдвиг и раскрытие фото */
-.par{scale:1.16;will-change:translate}
+/* объём при прокрутке считает сам браузер (без скрипта), поэтому фото не отстаёт от страницы. На телефоне и планшете движения нет */
+@supports (animation-timeline:view()){@media(min-width:1001px) and (hover:hover) and (prefers-reduced-motion:no-preference){
+.par{scale:1.16;animation:par linear both;animation-timeline:view(block)}
+.jk .kh1>.kh1__sky{animation:sky linear both;animation-timeline:scroll(root);animation-range:0 var(--hh)}
+.jk .kh1>.kh1__dom{animation:dom linear both;animation-timeline:scroll(root);animation-range:0 var(--hh)}
+.jk .kh1 h1{animation:kup 1.5s .35s cubic-bezier(.16,1,.3,1) both,word linear both;animation-timeline:auto,scroll(root);animation-range:normal,0 var(--hh)}
+}}
+@keyframes par{from{translate:0 -7.5%}to{translate:0 7.5%}}
+@keyframes sky{to{translate:0 calc(var(--hh)*.28)}}@keyframes dom{to{translate:0 calc(var(--hh)*.1)}}@keyframes word{to{translate:0 calc(var(--hh)*-.16)}}
+/* на телефоне блоки проявляются на месте, без сдвига под пальцем */
+@media(max-width:1000px),(hover:none){.anim .rv{transform:none;transition:opacity .45s}.yg .rail>*,.yg .rail>:nth-child(odd){width:min(84vw,640px)}}
 .anim .kf img{clip-path:inset(100% 0 0 0);transition:clip-path 1.1s .1s cubic-bezier(.16,1,.3,1)}.anim .kf .in img{clip-path:inset(0)}
 /* карта с выбором мест (.imap): карта неподвижна, без приближения. Точки ставит jk.js по data-x/data-y (пиксели снимка 1919x1079) */
 .imap__cats{display:flex;flex-wrap:wrap;gap:1px;background:var(--line);border:1px solid var(--line);border-bottom:0}
@@ -321,7 +329,7 @@ html{scroll-behavior:smooth}
 @media(max-width:1399px){.imap__card{position:static;width:auto;padding:22px 24px 10px}.imap__card ul{column-count:2;column-gap:48px}.imap__card li{break-inside:avoid}}
 @media(max-width:1000px){.imap__cats button{flex-direction:column;gap:7px;min-height:80px;padding:0 6px;font-size:14px}}
 @media(max-width:560px){.imap__cats button{flex:1 1 30%}.imap__card{padding:22px 20px 6px}.imap__card ul{column-count:1}.imap__pin>i{left:-12px;top:-12px;width:24px;height:24px}.imap__pin::before{content:"";position:absolute;left:-20px;top:-20px;width:40px;height:40px}.imap__pin svg{width:15px;height:15px}.imap__pin>span{top:20px}.imap__home svg{left:-14px;top:-14px;width:28px;height:28px;padding:4px}.imap--up .imap__home span{bottom:14px}.imap__home span{top:14px;padding:3px 6px;font-size:11px}}
-@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}.jk *,.jk *::before,.jk *::after{animation:none!important;transition:none!important}.anim .rv,.anim .ruler li{opacity:1;transform:none}.anim .kf img{clip-path:none}.anim .cur{opacity:1;transform:none}.anim .ruler::before{transform:none}.anim .bar b{transform:scaleX(var(--v))}}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}.jk *,.jk *::before,.jk *::after{animation:none!important;transition:none!important}.anim .rv,.anim .ruler li{opacity:1;transform:none}.anim .kf img{clip-path:none}.anim .cur{opacity:1}.anim .ruler::before{transform:none}.anim .bar b{transform:scaleX(var(--v))}}
 
 @media(max-width:1000px){
 .yp,.yd{grid-template-columns:1fr 1fr}.yd li:last-child{grid-column:1/-1}.yp li:nth-child(3){grid-column:1/-1}.yp li:nth-child(3) .zf{aspect-ratio:21/9}
